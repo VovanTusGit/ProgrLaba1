@@ -43,7 +43,7 @@
     PGM P2 НА C++
   ]\
   #v(0.8em)
-  Вариант № 2 --- процедурная шахматная доска и узоры Трюше
+  Вариант №1
 ]
 
 #v(10em)
@@ -287,13 +287,13 @@ align(center)[#table(
 <результаты-выполнения>
 == Графические примитивы
 <графические-примитивы>
-#figure([#box(width: 78%, image("Photos/task1_rectangle.png"));],
+#figure([#box(width: 78%, image("converted/task1_rectangle.png"));],
   caption: [
     Прямоугольник с заливкой и контуром
   ]
 )
 
-#figure([#box(width: 72%, image("Photos/task1_nested_squares.png"));],
+#figure([#box(width: 72%, image("converted/task1_nested_squares.png"));],
   caption: [
     Вложенные квадраты с цветовой интерполяцией
   ]
@@ -301,19 +301,19 @@ align(center)[#table(
 
 == Растеризация отрезка и заливка
 <растеризация-отрезка-и-заливка>
-#figure([#box(width: 78%, image("Photos/task2_wu.png"));],
+#figure([#box(width: 78%, image("converted/task2_wu.png"));],
   caption: [
     Сглаженная линия по алгоритму Ву
   ]
 )
 
-#figure([#box(width: 78%, image("Photos/task2_bresenham.png"));],
+#figure([#box(width: 78%, image("converted/task2_bresenham.png"));],
   caption: [
     Толстая линия по Брезенхему
   ]
 )
 
-#figure([#box(width: 78%, image("Photos/task3_flood_fill.png"));],
+#figure([#box(width: 78%, image("converted/task3_flood_fill.png"));],
   caption: [
     Многоугольник после применения Flood Fill
   ]
@@ -321,25 +321,25 @@ align(center)[#table(
 
 == Вариант 1: градиент и фильтры
 <вариант-1-градиент-и-фильтры>
-#figure([#box(width: 78%, image("Photos/task5_gradient.png"));],
+#figure([#box(width: 78%, image("converted/task5_gradient.png"));],
   caption: [
     Исходный многоточечный диагональный RGB-градиент
   ]
 )
 
-#figure([#box(width: 78%, image("Photos/task5_sepia.png"));],
+#figure([#box(width: 78%, image("converted/task5_sepia.png"));],
   caption: [
     Результат применения фильтра Sepia
   ]
 )
 
-#figure([#box(width: 78%, image("Photos/task5_invert.png"));],
+#figure([#box(width: 78%, image("converted/task5_invert.png"));],
   caption: [
     Результат применения инверсии каналов
   ]
 )
 
-#figure([#box(width: 78%, image("Photos/task5_contrast.png"));],
+#figure([#box(width: 78%, image("converted/task5_contrast.png"));],
   caption: [
     Результат изменения контрастности
   ]
@@ -383,6 +383,9 @@ Fill и вариант №1 с многоточечным RGB-градиенто
 исключений обеспечивают устойчивое поведение программы при некорректном
 вводе и обращении к координатам вне кадра. Контрольные изображения
 успешно сгенерированы в форматах PPM P3 и PGM P2.
+
+ссылка на гитхаб
+https://github.com/VovanTusGit/ProgrLaba1
 
 #block[
 #strong[ПРИЛОЖЕНИЕ А] \
@@ -449,7 +452,7 @@ Fill и вариант №1 с многоточечным RGB-градиенто
   действия.
 
 + #strong[Smoothstep.] Функция $S (t) = 3 t^2 - 2 t^3$ переводит
-  $[0 , 1]$ в $[0 , 1]$ и имеет нулевые производные на концах. Поэтому
+  $[1 , 0]$ в $[0 , 1]$ и имеет нулевые производные на концах. Поэтому
   градиент получается более плавным, чем при обычной линейной
   интерполяции. В варианте №1 Smoothstep не является обязательной частью
   задания и не заменяет требуемую линейную интерполяцию.
@@ -462,5 +465,4 @@ Fill и вариант №1 с многоточечным RGB-градиенто
 
 + #strong[Проверка PGM/PPM в тестах.] Можно проверить магическое число,
   размеры, значение `255`, количество пиксельных значений и диапазоны
-  каналов. Для C++ удобно использовать Catch2 или GoogleTest и
-  сравнивать также контрольные изображения на небольших размерах.
+  каналов.
